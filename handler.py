@@ -20,7 +20,7 @@ import random
 
 APP_NAME = 'runpod-worker-comfyui'
 BASE_URI = 'http://127.0.0.1:3000'
-VOLUME_MOUNT_PATH = '/runpod-volume'
+VOLUME_MOUNT_PATH = '/workspace'
 LOG_FILE = 'comfyui-worker.log'
 TIMEOUT = 600
 LOG_LEVEL = 'INFO'
@@ -174,12 +174,12 @@ def send_post_request(endpoint, payload):
     )
 
 
-def get_illustrious_image_payload(workflow, payload):
+def get_SDXL_workflow_no_lora_image_payload(workflow, payload):
     workflow["4"]["inputs"]["ckpt_name"] = payload["checkpoint"]
     workflow["5"]["inputs"]["width"] = payload["width"]
     workflow["5"]["inputs"]["height"] = payload["height"]
     workflow["6"]["inputs"]["text"] = payload["positive_prompt"]
-    workflow["12"]["inputs"]["lora_name"] = payload["lora"]
+    workflow["7"]["inputs"]["text"] = payload["negative_prompt"]
     workflow["3"]["inputs"]["seed"] = random.randint(0, 2**32 - 1)
     return workflow
 
@@ -188,8 +188,8 @@ def get_workflow_payload(workflow_name, payload):
     with open(f'/workflows/{workflow_name}.json', 'r') as json_file:
         workflow = json.load(json_file)
 
-    if workflow_name == "illustrious_image":
-        workflow = get_illustrious_image_payload(workflow, payload)
+    if workflow_name == "SDXL_workflow_no_lora":
+        workflow = get_SDXL_workflow_no_lora_image_payload(workflow, payload)
 
     return workflow
 

@@ -6,13 +6,14 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-WORKDIR /
+WORKDIR /workspace
 
 # Upgrade apt packages and install required dependencies
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
       python3-dev \
       python3-pip \
+      python3-venv \
       fonts-dejavu-core \
       rsync \
       git \
@@ -33,22 +34,38 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
+RUN git clone https://github.com/comfyanonymous/ComfyUI.git /workspace/ComfyUI
 
-# Set Python
-RUN ln -s /usr/bin/python3.10 /usr/bin/python
+RUN mkdir -p /workspace/ComfyUI/models/checkpoints/sdxl && \
+    # Mistoon_anime
+    curl -L \
+      -H "Authorization: Bearer 363b60b79d89074e7634bf6fba1ad61f" \
+      -o /workspace/ComfyUI/models/checkpoints/sdxl/Mistoon_anime.safetensors \
+      "https://civitai.com/api/download/models/1540184?type=Model&format=SafeTensor&size=pruned&fp=fp16" && \
+    # Perfect_Illustrious
+    curl -L \
+      -H "Authorization: Bearer 363b60b79d89074e7634bf6fba1ad61f" \
+      -o /workspace/ComfyUI/models/checkpoints/sdxl/perfect_illustriousXL.safetensors \
+      "https://civitai.com/api/download/models/1873831?type=Model&format=SafeTensor&size=pruned&fp=fp16" && \
+    # Illustrious
+    wget -O /workspace/ComfyUI/models/checkpoints/sdxl/waiNSFWIllustrious_v130.safetensors \
+      "https://huggingface.co/SiE69/Illoustrious_Checkpoint_Collection/resolve/main/waiNSFWIllustrious_v130.safetensors"
 
-# Install Worker dependencies
-RUN pip install requests runpod==1.7.10
+RUN python3 -m venv /workspace/venv && \
+    /workspace/venv/bin/pip install --upgrade pip && \
+    /workspace/venv/bin/pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu129 && \
+    /workspace/venv/bin/pip install -r /workspace/ComfyUI/requirements.txt && \
+    /workspace/venv/bin/pip install runpod==1.7.10 boto3 requests
 
 # Add RunPod Handler and Docker container start script
 COPY start.sh handler.py ./
 
 # Add validation schemas
-COPY schemas /schemas
+COPY schemas /workspace/schemas
 
 # Add workflows
 COPY workflows /workflows
 
 # Start the container
-RUN chmod +x /start.sh
-ENTRYPOINT /start.sh
+RUN chmod +x /workspace/start.sh
+ENTRYPOINT ["/workspace/start.sh"]

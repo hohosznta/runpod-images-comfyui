@@ -1,14 +1,14 @@
 {
   "3": {
     "inputs": {
-      "seed": 639486159390878,
-      "steps": 25,
+      "seed": 480775241126302,
+      "steps": 21,
       "cfg": 5,
       "sampler_name": "euler_ancestral",
       "scheduler": "normal",
       "denoise": 1,
       "model": [
-        "12",
+        "4",
         0
       ],
       "positive": [
@@ -31,7 +31,7 @@
   },
   "4": {
     "inputs": {
-      "ckpt_name": "sdxl/waiNSFWIllustrious_v130.safetensors"
+      "ckpt_name": "sdxl\\hassakuXLIllustrious_v30.safetensors"
     },
     "class_type": "CheckpointLoaderSimple",
     "_meta": {
@@ -51,9 +51,15 @@
   },
   "6": {
     "inputs": {
-      "text": "1girl,solo,wings,jewelry,gloves,dress,thighhighs,earrings,elbow gloves,black dress,short dress,hand on hip,clothing cutout,cleavage cutout,black thighhighs,bare shoulders,breasts,black gloves,smile,looking at viewer,shiny clothes,sleeveless,sleeveless dress,turtleneck,simple background,cowboy shot,bangs,bat wings,zettai ryouiki,shiny,yellow background,ponytail,closed mouth,grey eyes,standing,contrapposto,white hair,hair ornament,small breasts,Ai Amano,Yoshizuki iori,Karin Aoi",
+      "text": "1girl, hyacine \\(honkai: star rail\\), aqua eyes, aqua hair, beret, dress, drill hair, flower, gradient hair, hat, long hair, long sleeves, looking at viewer, multicolored hair, open mouth, pink flower, pink hair, red dress, red hat, simple background, smile, solo, teeth, twin drills, twintails, upper body, upper teeth only, white background, masterpiece, own hands together,",
+      "speak_and_recognation": {
+        "__value__": [
+          false,
+          true
+        ]
+      },
       "clip": [
-        "12",
+        "4",
         1
       ]
     },
@@ -64,9 +70,15 @@
   },
   "7": {
     "inputs": {
-      "text": "negativeXL_D,sketch,duplicate,ugly,(huge eyes:1.2),text,logo,monochrome,(worst face:1.5),(bad and mutated hands:1.3),(worst quality:2),(low quality:2),(blurry:2),horror,geometry,bad prompt,(bad hands:1.2),(missing fingers:1.2),(multiple limbs:1.2),bad anatomy,(interlocked fingers:1.5),(Ugly Fingers:1.5),(extra digit and hands and fingers and legs and arms:1.4),crown braid,((2girl)),(deformed fingers:1.5),(long fingers:1.2),(bad-artist-anime),bad-artist,bad hand,",
+      "text": "worst quality, bad quality",
+      "speak_and_recognation": {
+        "__value__": [
+          false,
+          true
+        ]
+      },
       "clip": [
-        "12",
+        "4",
         1
       ]
     },
@@ -102,25 +114,6 @@
     "class_type": "SaveImage",
     "_meta": {
       "title": "이미지 저장"
-    }
-  },
-  "12": {
-    "inputs": {
-      "lora_name": "sdxl_lora/AnonXL.safetensors",
-      "strength_model": 0.9000000000000001,
-      "strength_clip": 0.9000000000000001,
-      "model": [
-        "4",
-        0
-      ],
-      "clip": [
-        "4",
-        1
-      ]
-    },
-    "class_type": "LoraLoader",
-    "_meta": {
-      "title": "LoRA 로드"
     }
   }
 }
